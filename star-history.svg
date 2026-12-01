@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Star History">
 <title>Star History for pdone/lx-music-source</title>
-<desc>从 2026-11-12 到 2026-11-30，star 数从 11132 增长到 12083</desc>
+<desc>从 2026-11-12 到 2026-12-01，star 数从 11132 增长到 12190</desc>
 <style>
   .bg { fill: #ffffff; }
   .grid { stroke: #e5e7eb; stroke-width: 1; }
@@ -25,44 +25,45 @@
 </style>
 <rect class="bg" width="1200" height="320"/>
 <text class="title" x="64" y="22">pdone/lx-music-source · Star History</text>
-<text class="subtitle" x="1168" y="22" text-anchor="end">12083 ★</text>
+<text class="subtitle" x="1168" y="22" text-anchor="end">12190 ★</text>
 <line class="grid" x1="64" y1="272.00" x2="1168" y2="272.00"/>
 <line class="grid" x1="64" y1="213.00" x2="1168" y2="213.00"/>
 <line class="grid" x1="64" y1="154.00" x2="1168" y2="154.00"/>
 <line class="grid" x1="64" y1="95.00" x2="1168" y2="95.00"/>
 <line class="grid" x1="64" y1="36.00" x2="1168" y2="36.00"/>
 <text class="tlabel" x="54" y="276.00" text-anchor="end">0</text>
-<text class="tlabel" x="54" y="217.00" text-anchor="end">3175</text>
-<text class="tlabel" x="54" y="158.00" text-anchor="end">6350</text>
-<text class="tlabel" x="54" y="99.00" text-anchor="end">9525</text>
-<text class="tlabel" x="54" y="40.00" text-anchor="end">12700</text>
+<text class="tlabel" x="54" y="217.00" text-anchor="end">3200</text>
+<text class="tlabel" x="54" y="158.00" text-anchor="end">6400</text>
+<text class="tlabel" x="54" y="99.00" text-anchor="end">9600</text>
+<text class="tlabel" x="54" y="40.00" text-anchor="end">12800</text>
 <line class="axis" x1="64" y1="272" x2="1168" y2="272"/>
-<path class="area" d="M 64.00 272.00 L 64.00 65.14 L 125.33 64.41 L 186.67 63.50 L 248.00 62.52 L 309.33 61.46 L 370.67 60.21 L 432.00 59.17 L 493.33 58.34 L 554.67 57.70 L 616.00 56.76 L 677.33 55.92 L 738.67 54.95 L 800.00 54.01 L 861.33 53.15 L 922.67 51.96 L 984.00 50.92 L 1045.33 49.84 L 1106.67 48.67 L 1168.00 47.47 L 1168.00 272.00 Z"/>
-<path class="line" d="M 64.00 65.14 L 125.33 64.41 L 186.67 63.50 L 248.00 62.52 L 309.33 61.46 L 370.67 60.21 L 432.00 59.17 L 493.33 58.34 L 554.67 57.70 L 616.00 56.76 L 677.33 55.92 L 738.67 54.95 L 800.00 54.01 L 861.33 53.15 L 922.67 51.96 L 984.00 50.92 L 1045.33 49.84 L 1106.67 48.67 L 1168.00 47.47"/>
-<circle class="dot" cx="64.00" cy="65.14" r="2.5"/>
-<circle class="dot" cx="125.33" cy="64.41" r="2.5"/>
-<circle class="dot" cx="186.67" cy="63.50" r="2.5"/>
-<circle class="dot" cx="248.00" cy="62.52" r="2.5"/>
-<circle class="dot" cx="309.33" cy="61.46" r="2.5"/>
-<circle class="dot" cx="370.67" cy="60.21" r="2.5"/>
-<circle class="dot" cx="432.00" cy="59.17" r="2.5"/>
-<circle class="dot" cx="493.33" cy="58.34" r="2.5"/>
-<circle class="dot" cx="554.67" cy="57.70" r="2.5"/>
-<circle class="dot" cx="616.00" cy="56.76" r="2.5"/>
-<circle class="dot" cx="677.33" cy="55.92" r="2.5"/>
-<circle class="dot" cx="738.67" cy="54.95" r="2.5"/>
-<circle class="dot" cx="800.00" cy="54.01" r="2.5"/>
-<circle class="dot" cx="861.33" cy="53.15" r="2.5"/>
-<circle class="dot" cx="922.67" cy="51.96" r="2.5"/>
-<circle class="dot" cx="984.00" cy="50.92" r="2.5"/>
-<circle class="dot" cx="1045.33" cy="49.84" r="2.5"/>
-<circle class="dot" cx="1106.67" cy="48.67" r="2.5"/>
-<circle class="dot" cx="1168.00" cy="47.47" r="2.5"/>
+<path class="area" d="M 64.00 272.00 L 64.00 66.75 L 122.11 66.03 L 180.21 65.13 L 238.32 64.15 L 296.42 63.10 L 354.53 61.87 L 412.63 60.84 L 470.74 60.01 L 528.84 59.38 L 586.95 58.44 L 645.05 57.61 L 703.16 56.65 L 761.26 55.71 L 819.37 54.86 L 877.47 53.68 L 935.58 52.65 L 993.68 51.58 L 1051.79 50.42 L 1109.89 49.22 L 1168.00 47.25 L 1168.00 272.00 Z"/>
+<path class="line" d="M 64.00 66.75 L 122.11 66.03 L 180.21 65.13 L 238.32 64.15 L 296.42 63.10 L 354.53 61.87 L 412.63 60.84 L 470.74 60.01 L 528.84 59.38 L 586.95 58.44 L 645.05 57.61 L 703.16 56.65 L 761.26 55.71 L 819.37 54.86 L 877.47 53.68 L 935.58 52.65 L 993.68 51.58 L 1051.79 50.42 L 1109.89 49.22 L 1168.00 47.25"/>
+<circle class="dot" cx="64.00" cy="66.75" r="2.5"/>
+<circle class="dot" cx="122.11" cy="66.03" r="2.5"/>
+<circle class="dot" cx="180.21" cy="65.13" r="2.5"/>
+<circle class="dot" cx="238.32" cy="64.15" r="2.5"/>
+<circle class="dot" cx="296.42" cy="63.10" r="2.5"/>
+<circle class="dot" cx="354.53" cy="61.87" r="2.5"/>
+<circle class="dot" cx="412.63" cy="60.84" r="2.5"/>
+<circle class="dot" cx="470.74" cy="60.01" r="2.5"/>
+<circle class="dot" cx="528.84" cy="59.38" r="2.5"/>
+<circle class="dot" cx="586.95" cy="58.44" r="2.5"/>
+<circle class="dot" cx="645.05" cy="57.61" r="2.5"/>
+<circle class="dot" cx="703.16" cy="56.65" r="2.5"/>
+<circle class="dot" cx="761.26" cy="55.71" r="2.5"/>
+<circle class="dot" cx="819.37" cy="54.86" r="2.5"/>
+<circle class="dot" cx="877.47" cy="53.68" r="2.5"/>
+<circle class="dot" cx="935.58" cy="52.65" r="2.5"/>
+<circle class="dot" cx="993.68" cy="51.58" r="2.5"/>
+<circle class="dot" cx="1051.79" cy="50.42" r="2.5"/>
+<circle class="dot" cx="1109.89" cy="49.22" r="2.5"/>
+<circle class="dot" cx="1168.00" cy="47.25" r="2.5"/>
 <text class="tlabel" x="64.00" y="294" text-anchor="middle">2026-11-12</text>
-<text class="tlabel" x="248.00" y="294" text-anchor="middle">11-15</text>
-<text class="tlabel" x="432.00" y="294" text-anchor="middle">11-18</text>
-<text class="tlabel" x="616.00" y="294" text-anchor="middle">11-21</text>
-<text class="tlabel" x="800.00" y="294" text-anchor="middle">11-24</text>
-<text class="tlabel" x="984.00" y="294" text-anchor="middle">11-27</text>
-<text class="tlabel" x="1168.00" y="294" text-anchor="middle">2026-11-30</text>
+<text class="tlabel" x="238.32" y="294" text-anchor="middle">11-15</text>
+<text class="tlabel" x="412.63" y="294" text-anchor="middle">11-18</text>
+<text class="tlabel" x="645.05" y="294" text-anchor="middle">11-22</text>
+<text class="tlabel" x="819.37" y="294" text-anchor="middle">11-25</text>
+<text class="tlabel" x="993.68" y="294" text-anchor="middle">11-28</text>
+<text class="tlabel" x="1168.00" y="294" text-anchor="middle">2026-12-01</text>
 </svg>
