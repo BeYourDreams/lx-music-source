@@ -1,8 +1,8 @@
 {
   "hosts": {
     "103.79.184.97": {
-      "consecutive_failures": 0,
-      "last_status": "可用"
+      "consecutive_failures": 1,
+      "last_status": "异常"
     },
     "106.55.0.102": {
       "consecutive_failures": 0,
@@ -109,8 +109,8 @@
       "last_status": "失效"
     },
     "api.xunhuisi.store": {
-      "consecutive_failures": 2,
-      "last_status": "失效"
+      "consecutive_failures": 0,
+      "last_status": "可用"
     },
     "api.yaohud.cn": {
       "consecutive_failures": 0,
@@ -146,7 +146,7 @@
     },
     "cyapi.top": {
       "consecutive_failures": 0,
-      "last_status": "可用"
+      "last_status": "异常"
     },
     "dl.stream.qqmusic.qq.com": {
       "consecutive_failures": 0,
@@ -157,8 +157,8 @@
       "last_status": "失效"
     },
     "gc.kxwa.top": {
-      "consecutive_failures": 0,
-      "last_status": "可用"
+      "consecutive_failures": 1,
+      "last_status": "异常"
     },
     "gh-proxy.com": {
       "consecutive_failures": 0,
@@ -210,7 +210,7 @@
     },
     "music-api.gdstudio.xyz": {
       "consecutive_failures": 0,
-      "last_status": "可用"
+      "last_status": "异常"
     },
     "music-dl.sayqz.com": {
       "consecutive_failures": 2,
@@ -351,8 +351,8 @@
     "qdy": "可用",
     "qingliang": "可用",
     "suyin": "可用",
-    "xinghai": "可用",
+    "xinghai": "异常",
     "xinglan": "可用"
   },
-  "updated_at": "2026-12-10 14:37"
+  "updated_at": "2026-12-13 14:47"
 }
