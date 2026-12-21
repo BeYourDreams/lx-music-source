@@ -5,29 +5,21 @@
 
 ## ⭐ 融合源 aggregator（本仓库自研，推荐直接用这个）
 
-**网易云 · QQ · 酷我 · 酷狗 · 咪咕** 五平台通吃，源码完全可审计，不 eval 任何混淆代码。
+一个轻量**委托式**融合源：不内置第三方网关，不执行混淆代码；运行时按优先级拉取本仓库内其他音源（`*/latest.js`），在内存里委托给它们取链，哪个先返回可用 URL 就用哪个。
+
+- 支持平台：`kw` / `kg` / `tx` / `wy` / `mg`（以被委托源实际支持为准）
+- 策略：按源优先级尝试；命中源内按请求音质→可用音质降级重试；源脚本拉取失败自动跳过
+- 纯净：本脚本源码可读，无 `eval`/混淆；仅用 LX 提供的 `request/on/send` API
+- 缓存：已加载的上游源内存缓存 10 分钟，减少重复拉取
+- 自动跟随：仓库内各源 `latest.js` 更新后，融合源无需改代码、不需要发新版本；重新加载后自动使用最新内容
+
+### 在线导入
 
 ```
 https://raw.githubusercontent.com/BeYourDreams/lx-music-source/main/aggregator/latest.js
 ```
 
-| | |
-|---|---|
-| 可用平台 | `wy` 网易云 / `tx` QQ / `kw` 酷我 / `kg` 酷狗 / `mg` 咪咕 |
-| 实测通过 | 历史 **20/20**（5 平台 × 4 音质）；v1.3.9 当前 **8/10**（5 平台 × 128k/flac，`--verify` 验过真音频）：wy / kw / kg 两档全过，tx 128k、mg 128k 失败 |
-| 防错歌 | 跨源后强制校验歌名 + 歌手 + 时长，宁可报错也不播错歌 |
-| 保播放 | 高音质失败时自动逐级降到 320k/128k 再试，而不是直接报错 |
-| 纯净度 | 手写源码，无混淆、无 eval、不做 `md5` 校验（不受 CRLF/LF 影响） |
-
-**为什么用它**：别的源大多会把 tx/kg 降级到酷我资源，**实测会取到同名别的歌**；
-融合源改为用「歌名+歌手」去目标平台搜到正确 id 再取链，并过三重校验拦下翻唱/同名歌。
-即使某个平台上游挂了（如咪咕），也能自动跨源救活。
-
----
-
-### 国内网络访问慢？换代理前缀
-
-下面每个前缀都指向**同一个文件**，任选其一：
+国内加速（任选其一，内容相同）：
 
 ```
 https://ghfast.top/https://raw.githubusercontent.com/BeYourDreams/lx-music-source/main/aggregator/latest.js
@@ -41,41 +33,17 @@ https://gh-proxy.com/https://raw.githubusercontent.com/BeYourDreams/lx-music-sou
 https://ghproxy.net/https://raw.githubusercontent.com/BeYourDreams/lx-music-source/main/aggregator/latest.js
 ```
 
-> ❓ 用不了？洛雪里进入「设置 → 音源设置」，把上面的地址填进「自定义源」。
-> ⚠️ 拉取失败时换另一个前缀重试，**地址里不要漏掉后面的 `https://`**。
-> ❌ `ghproxy.cn` 已实测失效（返回 200 但是拦截页，不是 JS），别用。
+> 洛雪：设置 → 音源设置 → 自定义源 → 导入上面的 URL。
+> 拉取失败换镜像重试；地址里的 `https://` 不要漏掉。已知 `ghproxy.cn` 失效，不要用。
 
----
+### 开发说明
 
-## 🔄 自动更新（推荐装一次，之后不用再管）
-
-`aggregator` 启动 5 秒后会自己检查有没有新版本，有就弹窗告诉你，点一下打开**加速源地址**下载。
-
-但「弹窗 → 下载 → 重新导入」还是要点三次。真正省事的是用仓库里的更新器，
-它**直接改写洛雪的 `user_api.json`**（等价于重新导入），零点击：
-
-```bash
-# 检查 + 更新（默认 aggregator），更新完自动重启洛雪
-python UpdateInstalled.py --restart
-
-# 只看版本不动文件
-python UpdateInstalled.py --check
-
-# 装成开机自动跑，每 6 小时检查一次
-python UpdateInstalled.py --task
-```
-
-原理：自定义源脚本跑在洛雪的 `user-api` 页面里，只有 `lx.request` / `lx.send` 这一个
-bridge，**没有文件读写权限、也不能重载自己**，所以「自动替换已安装的源」必须由外部程序
-改 `user_api.json`（位置：`%APPDATA%/lx-music-desktop/LxDatas/user_api.json`）。
-更新器沿用洛雪自己的存储格式（`gz_` + zlib + base64），写之前自动备份 `.json.bak`。
-
-> 两个细节：更新器会按 `ghfast.top → gh-proxy.com → ghproxy.net → raw` 顺序尝试，
-> 并在 URL 后加时间戳 —— 加速站会缓存 raw 响应，不打破缓存的话刚发布的版本会被当成旧版。
-> 写入后必须重启洛雪才生效（`--restart` 已经代劳）。改动前会**先停洛雪再启回来**，
-> 因为它把这两个文件缓存在内存里，运行中改会被它下一次写回覆盖。
-
----
+- 入口文件：`aggregator/latest.js`（版本文件同名复制，如 `aggregator/2.0.0.js`）
+- 工作方式：`loadSource(name)` 通过 `lx.request` 拉取 `<mirror>/<name>/latest.js` → 在隔离的 `fakeLx` 沙箱里 `new Function` 运行 → 捕获该源注册的 `request` handler 与 `inited.sources` → 按平台/音质委托调用
+- 融合顺序：`SOURCE_ORDER`（当前：huibq, jiexiang, doubao, qdy, xinghai, helloworld, fish, hyw, juhe, changqing, suyin, huanyin, yuningxi, qingliang, feichangdao, xinglan, flower, grass）；只会委托声明支持该平台 `musicUrl` 的源
+- 新增/调整上游源：同步源目录与 `latest.js` 后，按需调整 `SOURCE_ORDER`；无需改网关逻辑
+- 版本发布：改 `@version`/头部描述 → 复制为 `aggregator/<version>.js` → 更新 `CreateLatest.py` 的 `aggregator` 版本 → 运行 `python CreateLatest.py`
+- 本地自检：`node --check aggregator/latest.js`（语法）
 
 ## 🩺 音源体检：坏的自动降权，修好自动复位
 
@@ -246,9 +214,15 @@ https://ghproxy.net/raw.githubusercontent.com/BeYourDreams/lx-music-source/main/
 https://ghproxy.net/raw.githubusercontent.com/BeYourDreams/lx-music-source/main/huibq/latest.js
 ```
 
+
 ### QDY
 ```
 https://ghproxy.net/raw.githubusercontent.com/BeYourDreams/lx-music-source/main/qdy/latest.js
+```
+
+### DouBao
+```
+https://ghproxy.net/raw.githubusercontent.com/BeYourDreams/lx-music-source/main/doubao/latest.js
 ```
 
 ### ChangQing
@@ -256,9 +230,55 @@ https://ghproxy.net/raw.githubusercontent.com/BeYourDreams/lx-music-source/main/
 https://ghproxy.net/raw.githubusercontent.com/BeYourDreams/lx-music-source/main/changqing/latest.js
 ```
 
-### SixYin
+
+https://raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js
 ```
-https://ghproxy.net/raw.githubusercontent.com/BeYourDreams/lx-music-source/main/sixyin/latest.js
+
+```
+https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/qingliang/latest.js
+```
+
+<a id="suyin"></a>
+### SuYin
+
+```
+https://raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js
+```
+
+```
+https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/suyin/latest.js
+```
+
+<a id="xinghai"></a>
+### XingHai
+
+```
+https://raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js
+```
+
+```
+https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/xinghai/latest.js
+```
+
+<a id="xinglan"></a>
+### XingLan
+
+```
+https://raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js
+```
+
+```
+https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/xinglan/latest.js
+```
+
+<a id="yuningxi"></a>
+### YuNingXi
+
+```
+https://raw.githubusercontent.com/pdone/lx-music-source/main/yuningxi/latest.js
+```
+
+
 ```
 
 ### 其他加速站点
@@ -362,10 +382,13 @@ node tools/probe_search.js
 
 ## 数据来源
 
-- [SixYin](https://www.sixyin.com/)
+- [SixYin](https://www.sixyin.com/)（已归档）
 - [Huibq/keep-alive](https://github.com/Huibq/keep-alive/)
 - [LX](https://www.lxmusic.cc/)
-- [ikun](https://github.com/MeoProject/lx-music-api-server)
+- [ikun](https://github.com/MeoProject/lx-music-api-server)（已归档）
+- [HYWmusic 公益版](https://github.com/Macrohard0001/HYWmusic_source)
+- [JieXiang](https://github.com/haonanren118/jiexiang-Music-Source)
+- [DouBao](https://lxmusic.app/)（豆包定制聚合音源）
 - ChangQing（长青SVIP音源 by 元力菌）
 - HuanYin（幻音音源 by 竹佀）
 - [HYWmusic 公益版](https://github.com/Macrohard0001/HYWmusic_source)
@@ -378,6 +401,7 @@ node tools/probe_search.js
 - QingLiang（轻量音源 by 本地定制）
 - SuYin（溯音音源 by 竹佀）
 - XingLan（星澜聚合音源 by 星澜团队）
+- DouBao（豆包定制聚合音源 by 豆包定制，lxmusic.app 收录）
 
 ## 本仓库自研：`aggregator`
 

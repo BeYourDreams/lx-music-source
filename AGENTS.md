@@ -4,6 +4,7 @@
 
 ## 项目结构
 
+- `archive/` - 已归档的失效音源（仅留档，不再维护，请勿导入）
 - `changqing/` - 长青 SVIP 音源
 - `fish/` - fish_music 音源
 - `flower/` - 野花源
@@ -12,12 +13,10 @@
 - `huanyin/` - 幻音音源
 - `huibq/` - Huibq 源
 - `hyw/` - HYWmusic 公益版
-- `ikun/` - ikun 源
 - `jiexiang/` - 杰翔聚合音源
 - `juhe/` - 聚合 API 源
 - `lx/` - 洛雪官方源
 - `qdy/` - 全豆要聚合音源
-- `sixyin/` - 六音源
 - `xinghai/` - 星海源
 - `yuningxi/` - lx-玉宁熙-Pro 音源
 - `CreateLatest.py` - 更新 latest.js 的脚本
@@ -41,13 +40,23 @@ python probe.py                  # 只在标准输出打印表格
 python probe.py --svg status.svg # 额外把报告写成 SVG 图片
 ```
 
-- 仅用标准库，静态提取上游主机名，不执行音源脚本
-- 探测状态读写在 `.health-state.json`（本地生成，已在 `.gitignore` 中）
+- 仅用标准库，静态提取自有上游主机与接口路径，不执行音源脚本
+- 目标筛选：平台官方域名、代码托管与分享链接等噪声不探测；某主机只有唯一一个无 query 的非根路径时优先探测该路径，否则用根路径，接口路径非 2xx 时回退根路径取更好的结果
+- 整轮探测有固定总预算（默认 8 秒）与并发上限（默认 16）；TLS 证书异常会关闭校验重试，https 失败会回退 `http://`；域名不存在（NXDOMAIN）直接判失效，其余失败沿用连续两轮滞后判定
+- 探测状态读写在 `.health-state.json`（本地生成，已在 `.gitignore` 中），每个主机记录连续失败计数、状态与最后错误类型
 - 脚本不修改 `README.md`；CI 只在状态变化时把报告与状态推送到 `health-status` 分支，`README.md` 以固定链接引用该图片
+
+### 运行探测测试
+
+```bash
+python -m unittest discover -s tests
+```
+
+使用标准库 `unittest`，核心用例不访问外网。
 
 ### 添加新版本
 
-1. 将新版本 JS 文件放入对应源目录（如 `sixyin/1.2.2.js`）；文件名取自该文件头部 `@version` 去掉前导 `v`，上游随包文件名不作依据（如上游 `星海音乐源 v2.3.17.js` 的 `@version` 为 `v3.2.17`，入库名为 `3.2.17.js`）
+1. 将新版本 JS 文件放入对应源目录（如 `xinghai/3.2.22.js`）；文件名取自该文件头部 `@version` 去掉前导 `v`，上游随包文件名不作依据（如上游 `星海音乐源 v2.3.17.js` 的 `@version` 为 `v3.2.17`，入库名为 `3.2.17.js`）
 2. 编辑 `CreateLatest.py`，更新 `VERSIONS` 字典中的版本号
 3. 运行 `python CreateLatest.py`
 
@@ -72,11 +81,11 @@ python probe.py --svg status.svg # 额外把报告写成 SVG 图片
 示例：
 ```javascript
 /*!
- * @name 六音音源
- * @description v1.2.1
- * @version v1.2.1
- * @author 六音
- * @homepage www.sixyin.com
+ * @name 星海音乐源
+ * @description v3.2.22
+ * @version v3.2.22
+ * @author 万去了了 / 科学大魔王
+ * @homepage https://zddyr.top/
  * @netease MUSIC_U=;
  * @tencent ts_last=y.qq.com/n/ryqq/album;
  * @preserve
@@ -109,7 +118,7 @@ python probe.py --svg status.svg # 额外把报告写成 SVG 图片
 
 示例：`feat: 新增星澜音源`、`fix: 修复 flower/grass 探测失真`、`docs: 更新 README 数据来源`、`chore: 更新 xinghai 到 v3.2.18`、`ci: 调整健康检查工作流`
 
-反例：`Add xinglan source`、`[sixyin] 更新到 v1.2.1`、`feat 新增音源`、`feat：新增音源`
+反例：`Add xinglan source`、`[xinglan] 更新到 v4.0.2`、`feat 新增音源`、`feat：新增音源`
 
 ## 注意事项
 
