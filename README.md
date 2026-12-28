@@ -154,7 +154,11 @@ https://raw.githubusercontent.com/BeYourDreams/lx-music-source/main/changqing/la
 https://raw.githubusercontent.com/BeYourDreams/lx-music-source/main/sixyin/latest.js
 ```
 
-### 上游新增源（来自 [pdone/lx-music-source](https://github.com/pdone/lx-music-source)）
+### 上游新增源（来自 [pdone/lx-music-source](https://github.com/pdone/lx-music-source)，每日自动同步）
+
+```
+https://raw.githubusercontent.com/BeYourDreams/lx-music-source/main/allinone/latest.js
+```
 ```
 https://raw.githubusercontent.com/BeYourDreams/lx-music-source/main/feichangdao/latest.js
 https://raw.githubusercontent.com/BeYourDreams/lx-music-source/main/fish/latest.js
@@ -209,6 +213,16 @@ https://raw.githubusercontent.com/BeYourDreams/lx-music-source/main/lx/latest.js
 https://ghproxy.net/raw.githubusercontent.com/BeYourDreams/lx-music-source/main/aggregator/latest.js
 ```
 
+<a id="allinone"></a>
+### All in One（仓库音源整合）
+
+```
+https://ghproxy.net/raw.githubusercontent.com/BeYourDreams/lx-music-source/main/allinone/latest.js
+```
+
+```
+https://gh-proxy.org/raw.githubusercontent.com/BeYourDreams/lx-music-source/main/allinone/latest.js
+```
 ### Huibq（当前唯一全平台）
 ```
 https://ghproxy.net/raw.githubusercontent.com/BeYourDreams/lx-music-source/main/huibq/latest.js

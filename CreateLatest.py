@@ -12,10 +12,11 @@ if hasattr(sys.stdout, 'reconfigure'):
 # Latest Version Numbers
 VERSIONS: Dict[str, str] = {
     'aggregator': '2.0.0',
+    'allinone': '1.0.0',
     'changqing': '1.3.0',
     'doubao': '11.11',
     'feichangdao': '5',
-    'fish': '1.10.0',
+    'fish': '1.10.1',
     'flower': '1',
     'grass': '1',
     'helloworld': '260925',
@@ -23,10 +24,10 @@ VERSIONS: Dict[str, str] = {
     'huibq': '1.2.0',
     'hyw': '1.3.2',
     'jiexiang': '2.4.8',
-    'suyin': '1',
     'juhe': '3',
     'qdy': '9.7',
     'qingliang': '2.1.0',
+    'suyin': '1',
     'xinghai': '3.2.23',
     'xinglan': '4.0.2',
     'yuningxi': '1.2.5'

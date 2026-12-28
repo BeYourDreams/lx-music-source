@@ -4,3 +4,4 @@ temp
 openspec
 .health-state.json
 .pi/
+.upstream-cache/

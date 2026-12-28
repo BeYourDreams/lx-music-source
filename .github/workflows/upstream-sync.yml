@@ -1,0 +1,51 @@
+name: 上游音源每日同步
+
+on:
+  schedule:
+    # UTC 16:00 = 北京时间每天 00:00
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Restore upstream cache
+        uses: actions/cache@v4
+        with:
+          path: .upstream-cache
+          key: upstream-cache-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            upstream-cache-${{ runner.os }}-
+
+      - name: Sync upstream sources
+        env:
+          UPSTREAM_CACHE: ${{ runner.temp }}/upstream-cache
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python sync_upstream.py
+
+      - name: Commit only on change
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "chore: 每日同步上游音源 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+            git push origin HEAD:main
+          fi
